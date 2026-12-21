@@ -27,6 +27,13 @@ Score: 70/100 -> PHISHING (khatir)
    +20: impersonates 'google' but the domain is not google
 ```
 
+Batch mode and JSON output:
+
+```bash
+python3 phishing_detector.py --file urls.txt
+python3 phishing_detector.py --json "https://example.com"
+```
+
 Verdicts: `SAFE` (< 25), `SUSPICIOUS` (25-49), `PHISHING` (>= 50).
 
 ## Run the tests
@@ -69,7 +76,6 @@ A threshold of 25 gives the best balance (58% recall, 1% false positives), so it
 - WHOIS domain age
 - Typosquatting detection (Levenshtein distance against known brands)
 - TLS certificate checks
-- JSON output and batch mode (`--file urls.txt`)
 
 ## Safety note
 

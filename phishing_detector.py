@@ -77,14 +77,35 @@ def analyze(url: str):
 
 
 def main():
-    if len(sys.argv) < 2:
-        print(__doc__)
+    import argparse
+    import json
+
+    parser = argparse.ArgumentParser(description="Heuristic phishing URL detector")
+    parser.add_argument("urls", nargs="*", help="URLs to analyze")
+    parser.add_argument("-f", "--file", help="file with one URL per line")
+    parser.add_argument("--json", action="store_true", help="JSON output")
+    args = parser.parse_args()
+
+    urls = list(args.urls)
+    if args.file:
+        with open(args.file) as fh:
+            urls += [line.strip() for line in fh if line.strip()]
+    if not urls:
+        parser.print_help()
         sys.exit(1)
-    for url in sys.argv[1:]:
+
+    results = []
+    for url in urls:
         score, verdict, reasons = analyze(url)
-        print(f"\nURL: {url}\nScore: {score}/100 -> {verdict}")
-        for r in reasons:
-            print("  ", r)
+        results.append({"url": url, "score": score, "verdict": verdict, "reasons": reasons})
+
+    if args.json:
+        print(json.dumps(results, indent=2, ensure_ascii=False))
+        return
+    for r in results:
+        print(f"\nURL: {r['url']}\nScore: {r['score']}/100 -> {r['verdict']}")
+        for reason in r["reasons"]:
+            print("  ", reason)
 
 
 if __name__ == "__main__":
