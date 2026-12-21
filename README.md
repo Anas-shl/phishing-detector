@@ -6,7 +6,7 @@ A lightweight, rule-based phishing URL detector written in Python. It scores a U
 
 - Pure Python standard library, no dependencies for the detector itself
 - Transparent scoring: each triggered rule is printed with its weight
-- Heuristics: missing HTTPS, IP address as host, `@` in the authority part, very long URLs, excessive subdomains, Punycode, URL shorteners, risky TLDs, unusual ports, suspicious keywords, brand impersonation, free hosting platforms, random-looking subdomains
+- Heuristics: missing HTTPS, IP address as host, `@` in the authority part, very long URLs, excessive subdomains, Punycode, URL shorteners, risky TLDs, unusual ports, suspicious keywords, brand impersonation, free hosting platforms, random-looking subdomains, typosquatting (leetspeak and Levenshtein distance against known brands)
 - Evaluation script with threshold sweep
 - Unit tests with `pytest`
 
@@ -70,11 +70,11 @@ A threshold of 25 gives the best balance (58% recall, 1% false positives), so it
 - The phishing sample comes from a single feed snapshot dominated by free-hosting domains (`*.pages.dev`), and the free-hosting rules were tuned after seeing it, so the results are optimistic.
 - The legitimate sample is made of well-known domains. Small legitimate sites, especially developer sites on free hosting, would score higher and cause more false positives.
 - Brand impersonation covers only a short hard-coded brand list.
+- Typosquatting detection is covered by unit tests only: the evaluation datasets contain almost no typosquatted domains, so it does not change the table above.
 
 ## Roadmap
 
 - WHOIS domain age
-- Typosquatting detection (Levenshtein distance against known brands)
 - TLS certificate checks
 
 ## Safety note

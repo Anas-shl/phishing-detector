@@ -23,6 +23,35 @@ def is_ip(host: str) -> bool:
         return False
 
 
+LEET = str.maketrans("013457", "oleast")
+
+
+def levenshtein(a: str, b: str) -> int:
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i]
+        for j, cb in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
+        prev = cur
+    return prev[-1]
+
+
+def typosquat_target(host: str):
+    parts = host.split(".")
+    if len(parts) < 2:
+        return None
+    label = parts[-2]
+    if label in KNOWN_BRANDS:
+        return None
+    norm = label.translate(LEET).replace("rn", "m").replace("vv", "w")
+    for brand in KNOWN_BRANDS:
+        if norm == brand:
+            return brand
+        if len(brand) >= 5 and levenshtein(norm, brand) == 1:
+            return brand
+    return None
+
+
 def analyze(url: str):
     if not re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*://", url):
         url = "http://" + url
@@ -68,6 +97,9 @@ def analyze(url: str):
     first_label = host.split(".")[0]
     if re.search(r"[a-z]+-[a-z]+-[a-z]*\d+", first_label):
         flag(20, "subdomain b chkl 3chwa2i (mot-mot-raqm)")
+    target = typosquat_target(host)
+    if target:
+        flag(35, f"typosquatting: domain qrib l-'{target}'")
     if re.search(r"%[0-9a-fA-F]{2}", url):
         flag(5, "URL encoding mcha7")
 

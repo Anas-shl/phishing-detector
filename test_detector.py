@@ -45,3 +45,28 @@ def test_free_hosting_flagged():
 def test_random_subdomain_flagged():
     _, _, reasons = analyze("https://balkavi-zurmelo-cu20.pages.dev/")
     assert any("3chwa2i" in r for r in reasons)
+
+
+def test_typosquat_leet():
+    _, _, reasons = analyze("http://paypa1.com")
+    assert any("typosquatting" in r for r in reasons)
+
+
+def test_typosquat_zeros():
+    _, _, reasons = analyze("http://g00gle.com")
+    assert any("typosquatting" in r for r in reasons)
+
+
+def test_typosquat_rn_for_m():
+    _, _, reasons = analyze("http://rnicrosoft.com")
+    assert any("typosquatting" in r for r in reasons)
+
+
+def test_typosquat_one_letter():
+    _, _, reasons = analyze("http://goggle.com")
+    assert any("typosquatting" in r for r in reasons)
+
+
+def test_real_brand_not_typosquat():
+    _, _, reasons = analyze("https://www.google.com")
+    assert not any("typosquatting" in r for r in reasons)
