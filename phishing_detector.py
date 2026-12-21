@@ -52,7 +52,7 @@ def analyze(url: str):
     if host in SHORTENERS:
         flag(15, "link mkhtasar (shortener)")
     if host.split(".")[-1] in RISKY_TLDS:
-        flag(15, f"TLD khatir (.{host.split('.')[-1]})")
+        flag(15, f"TLD dangerous (.{host.split('.')[-1]})")
     if parsed.port and parsed.port not in (80, 443):
         flag(10, f"port ghrib ({parsed.port})")
     words = [w for w in SUSPICIOUS_WORDS if w in url.lower()]
@@ -72,7 +72,7 @@ def analyze(url: str):
         flag(5, "URL encoding mcha7")
 
     score = min(score, 100)
-    verdict = "SAFE" if score < 25 else "SUSPICIOUS" if score < 50 else "PHISHING (khatir)"
+    verdict = "SAFE" if score < 25 else "SUSPICIOUS" if score < 50 else "PHISHING (dangerous)"
     return score, verdict, reasons
 
 
